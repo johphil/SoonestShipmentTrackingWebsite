@@ -20,7 +20,7 @@
             </asp:Panel>
             <div class="table-scroll">
             <asp:GridView ID="gvShipments" runat="server" AutoGenerateColumns="false" CssClass="data-grid data-grid-shipments" GridLines="None"
-                            AllowPaging="true" PageSize="15" OnPageIndexChanging="gvShipments_PageIndexChanging" PagerStyle-CssClass="grid-pager"
+                            AllowPaging="true" PageSize="5" OnPageIndexChanging="gvShipments_PageIndexChanging" PagerStyle-CssClass="grid-pager"
                 EmptyDataText="You don't have any shipments yet. Once our team creates a shipment on your account, it will show up here.">
                 <Columns>
                     <asp:TemplateField HeaderText="Shipment">
