@@ -1364,3 +1364,40 @@ a.stat-mini:hover { border-color: var(--brand-600); box-shadow: var(--shadow-md)
     .site-layout:not(.admin-shell-mode) .navbar .nav-actions { order: 3; flex: 0 0 100%; margin-left: 0; padding: 4px 0 14px; }
     .site-layout:not(.admin-shell-mode) .navbar .nav-actions .btn { flex: 1; justify-content: center; }
 }
+
+/* ==========================================================================
+   ADMIN PANEL LOOK FROM THE NOV 6 VERSION (commit 9c216689)
+   Navy / amber palette, card, tile, table, button and badge styling.
+   Admin screens only (.admin-shell-mode .site-body). Font sizes are NOT set
+   here, so the larger current text sizes are kept.
+   ========================================================================== */
+.admin-shell-mode .site-body .app-section { background: #fff; }
+.admin-shell-mode .site-body .page-heading { color: #07233d; font-weight: 800; letter-spacing: -.5px; }
+.admin-shell-mode .site-body .page-subheading { color: #5c7186; }
+
+.admin-shell-mode .site-body .card-panel { padding: 30px; border: 1px solid #dbe6f0; border-radius: 12px; box-shadow: 0 4px 14px rgba(7, 35, 61, .07); }
+
+.admin-shell-mode .site-body .stat-mini { padding: 18px 14px; text-align: center; border: 1px solid #dbe6f0; border-top: 3px solid #1e7fd6; border-radius: 12px; box-shadow: 0 4px 14px rgba(7, 35, 61, .07); }
+.admin-shell-mode .site-body .stat-mini .num { color: #07233d; font-weight: 800; letter-spacing: -.4px; }
+.admin-shell-mode .site-body .stat-mini .lbl { color: #5c7186; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
+.admin-shell-mode .site-body .stat-mini.is-alert { border-top-color: var(--danger-fg); }
+.admin-shell-mode .site-body a.stat-mini { transition: transform .15s ease, box-shadow .15s ease; }
+.admin-shell-mode .site-body a.stat-mini:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(7, 35, 61, .12); }
+
+.admin-shell-mode .site-body table.data-grid { border: 1px solid #dbe6f0; border-radius: 8px; overflow: hidden; }
+.admin-shell-mode .site-body .data-grid th { background: #eaf1f8; color: #0b3055; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; border-bottom: 2px solid #dbe6f0; }
+.admin-shell-mode .site-body .data-grid td { color: #3d5066; border-bottom: 1px solid #e7eef6; }
+.admin-shell-mode .site-body .data-grid tbody tr:hover > td,
+.admin-shell-mode .site-body .data-grid-shipments tbody tr:hover > td.col-action { background: #f3f7fb; }
+.admin-shell-mode .site-body .data-grid-shipments th:last-child { background: #eaf1f8; }
+
+.admin-shell-mode .site-body .btn { border-width: 1.5px; border-radius: 8px; font-weight: 700; }
+.admin-shell-mode .site-body .btn-primary { background: linear-gradient(180deg, #f5a623, #dd8f0b); border-color: #dd8f0b; color: #041627; box-shadow: 0 8px 18px rgba(245, 166, 35, .28); }
+.admin-shell-mode .site-body .btn-outline { background: #fff; border-color: #c7d7e6; color: #0b3055; }
+.admin-shell-mode .site-body .btn-outline:hover { background: #eef4fa; border-color: #9fb6cc; color: #07233d; }
+
+.admin-shell-mode .site-body .status-badge { padding: 5px 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; }
+
+.admin-shell-mode .site-body .data-grid td[colspan] table a { border-color: #dbe6f0; color: #07233d; border-radius: 6px; }
+.admin-shell-mode .site-body .data-grid td[colspan] table a:hover { background: #eef4fa; border-color: #dbe6f0; color: #07233d; }
+.admin-shell-mode .site-body .data-grid td[colspan] table span { background: #07233d; border-color: #07233d; color: #fff; border-radius: 6px; }
