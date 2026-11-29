@@ -64,7 +64,7 @@
 
             <div class="card-panel">
                 <div class="table-scroll">
-                <asp:GridView ID="gvReport" runat="server" AutoGenerateColumns="false" CssClass="data-grid data-grid-shipments" GridLines="None"
+                <asp:GridView ID="gvReport" runat="server" AutoGenerateColumns="false" CssClass="data-grid data-grid-shipments report-grid" GridLines="None"
                     AllowPaging="true" PageSize="5" OnPageIndexChanging="gvReport_PageIndexChanging" PagerStyle-CssClass="grid-pager"
                     EmptyDataText="No shipments match the selected filters.">
                     <Columns>

@@ -474,6 +474,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--brand-600); }
 .muted { color: var(--muted); }
 .route-arrow { margin: 0 4px; color: var(--slate-400); }
 .col-action { text-align: right; white-space: nowrap; }
+
+/* Larger, easier-to-read text for the Reports shipment grid only */
+.report-grid { font-size: 16px; }
+.report-grid th { font-size: 13px; }
+.report-grid td { padding-top: 14px; padding-bottom: 14px; }
+.report-grid .cell-sub { font-size: 14px; }
+.report-grid .status-badge { font-size: 13.5px; }
+.report-grid .type-tag { font-size: 12px; }
 .row-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .empty-note { padding: 16px 0; color: var(--muted); font-size: 14px; }
 
