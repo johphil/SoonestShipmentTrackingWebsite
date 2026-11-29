@@ -45,7 +45,7 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
 
                 var recent = shipments
                     .OrderByDescending(s => s.UpdatedDate)
-                    .Take(8)
+                    .Take(25)
                     .Select(s => new
                     {
                         s.Id,
