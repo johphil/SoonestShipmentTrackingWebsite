@@ -1285,30 +1285,22 @@ a.stat-mini:hover { border-color: var(--brand-600); box-shadow: var(--shadow-md)
 
 /* ==========================================================================
    TWO-ROW NAVIGATION (client design)
-   --------------------------------------------------------------------------
-   Row 1: dark navy gradient with the logo.
-   Orange divider line.
-   Row 2: lighter navy bar with pill links on the left (active = orange pill)
-          and Log In / Sign Up on the right.
-
-   Append to the END of Views/Theme.css. This REPLACES the earlier
-   nav-compact.css: do not use both.
-   The utility top bar (hours/email) is hidden; that info is already in the footer.
+   Row 1: logo on dark navy. Orange divider. Row 2: pill links left,
+   Log In / Sign Up right. Scoped to the public site only
+   (:not(.admin-shell-mode)) so the admin shell header is untouched.
+   The utility top bar (hours/email) is hidden; that info is in the footer.
    ========================================================================== */
+.site-layout:not(.admin-shell-mode) .topbar { display: none; }
 
-.topbar { display: none; }
-
-.site-header {
+.site-layout:not(.admin-shell-mode) .site-header {
     background:
         linear-gradient(to bottom, transparent 0, transparent 58px, #f5a623 58px, #f5a623 60px, #132d48 60px),
         linear-gradient(90deg, #04152a 0%, #0a2744 65%, #0c3560 100%);
     border-bottom: 1px solid rgba(255, 255, 255, .12);
 }
-.site-header::before { display: none; }
-.navbar { background: transparent; }
-
-/* Two rows: brand takes the full first row; links + buttons share the second */
-.navbar .container {
+.site-layout:not(.admin-shell-mode) .site-header::before { display: none; }
+.site-layout:not(.admin-shell-mode) .navbar { background: transparent; }
+.site-layout:not(.admin-shell-mode) .navbar .container {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1318,44 +1310,39 @@ a.stat-mini:hover { border-color: var(--brand-600); box-shadow: var(--shadow-md)
     padding-top: 0;
     padding-bottom: 0;
 }
-.navbar .brand { flex: 0 0 100%; height: 58px; margin: 0; gap: 10px; align-items: center; }
-.brand-icon-img { width: 36px; height: 36px; }
-.brand .brand-name { font-size: 18px; color: #fff; }
-.brand .brand-sub { margin-top: 2px; font-size: 9.5px; color: #8fb0d4; letter-spacing: .28em; }
-
-/* Pill links */
-.nav-links { margin: 0; padding: 12px 0; gap: 6px; align-items: center; }
-.nav-links a {
+.site-layout:not(.admin-shell-mode) .navbar .brand { flex: 0 0 100%; height: 58px; margin: 0; gap: 10px; align-items: center; }
+.site-layout:not(.admin-shell-mode) .brand-icon-img { width: 36px; height: 36px; }
+.site-layout:not(.admin-shell-mode) .brand .brand-name { font-size: 18px; color: #fff; }
+.site-layout:not(.admin-shell-mode) .brand .brand-sub { margin-top: 2px; font-size: 9.5px; color: #8fb0d4; letter-spacing: .28em; }
+.site-layout:not(.admin-shell-mode) .nav-links { margin: 0; padding: 12px 0; gap: 6px; align-items: center; }
+.site-layout:not(.admin-shell-mode) .nav-links a {
     display: inline-flex; align-items: center;
     height: 46px; padding: 0 20px;
     border-radius: 999px;
     font-size: 16px; font-weight: 600;
     color: #e6eef7; background: transparent;
 }
-.nav-links a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
-.nav-links a.active { background: #f5a623; color: #0b2239; }
-.nav-links a::after,
-.nav-links a.active::after { display: none; }
+.site-layout:not(.admin-shell-mode) .nav-links a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.site-layout:not(.admin-shell-mode) .nav-links a.active { background: #f5a623; color: #0b2239; }
+.site-layout:not(.admin-shell-mode) .nav-links a::after,
+.site-layout:not(.admin-shell-mode) .nav-links a.active::after { display: none; }
+.site-layout:not(.admin-shell-mode) .nav-actions { margin-left: auto; padding: 12px 0; gap: 10px; align-items: center; }
+.site-layout:not(.admin-shell-mode) .nav-actions .btn { min-height: 36px; padding: 0 18px; font-size: 14px; border-radius: 5px; }
+.site-layout:not(.admin-shell-mode) .nav-actions .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .45); }
+.site-layout:not(.admin-shell-mode) .nav-actions .btn-primary { background: #f5a623; color: #0b2239; border: 1px solid #f5a623; }
 
-/* Buttons on the right */
-.nav-actions { margin-left: auto; padding: 12px 0; gap: 10px; align-items: center; }
-.nav-actions .btn { min-height: 36px; padding: 0 18px; font-size: 14px; border-radius: 5px; }
-.nav-actions .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .45); }
-.nav-actions .btn-primary { background: #f5a623; color: #0b2239; border: 1px solid #f5a623; }
-
-/* Tablet / mobile: logo + toggle on row 1, menu drops down below the orange line */
 @media (max-width: 900px) {
-    .site-header { background: linear-gradient(90deg, #04152a, #0a2744 65%, #0c3560); }
-    .navbar .container { row-gap: 0; }
-    .navbar .brand { flex: 1 1 auto; order: 0; }
-    .navbar .nav-toggle { order: 1; width: 40px; height: 40px; }
-    .navbar .nav-links {
+    .site-layout:not(.admin-shell-mode) .site-header { background: linear-gradient(90deg, #04152a, #0a2744 65%, #0c3560); }
+    .site-layout:not(.admin-shell-mode) .navbar .container { row-gap: 0; }
+    .site-layout:not(.admin-shell-mode) .navbar .brand { flex: 1 1 auto; order: 0; }
+    .site-layout:not(.admin-shell-mode) .navbar .nav-toggle { order: 1; width: 40px; height: 40px; }
+    .site-layout:not(.admin-shell-mode) .navbar .nav-links {
         order: 2; flex: 0 0 100%;
         border-top: 2px solid #f5a623;
         padding: 10px 0;
         flex-direction: column; align-items: stretch;
     }
-    .navbar .nav-links a { height: 44px; justify-content: flex-start; border: 0; border-radius: 10px; box-shadow: none; }
-    .navbar .nav-actions { order: 3; flex: 0 0 100%; margin-left: 0; padding: 4px 0 14px; }
-    .navbar .nav-actions .btn { flex: 1; justify-content: center; }
+    .site-layout:not(.admin-shell-mode) .navbar .nav-links a { height: 44px; justify-content: flex-start; border: 0; border-radius: 10px; box-shadow: none; }
+    .site-layout:not(.admin-shell-mode) .navbar .nav-actions { order: 3; flex: 0 0 100%; margin-left: 0; padding: 4px 0 14px; }
+    .site-layout:not(.admin-shell-mode) .navbar .nav-actions .btn { flex: 1; justify-content: center; }
 }
