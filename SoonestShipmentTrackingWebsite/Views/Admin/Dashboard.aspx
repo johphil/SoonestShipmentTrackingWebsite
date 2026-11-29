@@ -7,7 +7,7 @@
         <div class="page-head">
             <div>
                 <div class="page-heading">Dashboard</div>
-                <div class="page-subheading">Operations overview &mdash; click a status tile to open that filtered shipment list.</div>
+                <div class="page-subheading">Operations overview</div>
             </div>
             <div class="page-head-actions">
                 <div class="quick-find" role="search">
