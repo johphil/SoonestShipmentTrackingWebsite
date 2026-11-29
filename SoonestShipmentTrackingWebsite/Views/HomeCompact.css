@@ -32,7 +32,7 @@
 .home .hero-copy > p {
     margin: 0;
     max-width: 62ch;
-    font-size: 16px;
+    font-size: 18px;
 }
 
 /* Placeholder colour was below 4.5:1 on the pale input background */
@@ -73,7 +73,7 @@
     .home .hero-stats span {
         display: block;
         margin-top: 4px;
-        font-size: 11px;
+        font-size: 12.5px;
         font-weight: 600;
         letter-spacing: .1em;
         text-transform: uppercase;
@@ -83,7 +83,7 @@
 
 .home .track-card-foot {
     margin: 14px 0 0;
-    font-size: 13.5px;
+    font-size: 15px;
     color: var(--muted);
 }
 
@@ -167,7 +167,7 @@
 
     .home .cta-band p {
         margin: 4px 0 0;
-        font-size: 15px;
+        font-size: 17px;
     }
 
 /* ---- Responsive --------------------------------------------------------- */
