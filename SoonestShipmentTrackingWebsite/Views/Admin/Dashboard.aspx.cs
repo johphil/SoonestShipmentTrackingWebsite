@@ -138,11 +138,11 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
                 .Take(6)
                 .ToList();
 
-            var overdue = shipments
+            var overdueAll = shipments
                 .Where(s => !Helpers.StatusDisplayHelper.IsClosed(s.CurrentStatus) && s.EstimatedDeliveryDate.HasValue && s.EstimatedDeliveryDate.Value.Date < today)
                 .OrderBy(s => s.EstimatedDeliveryDate)
-                .Take(6)
                 .ToList();
+            var overdue = overdueAll.Take(6).ToList();
 
             var sb = new System.Text.StringBuilder();
 
@@ -161,7 +161,10 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
             }
             sb.Append("</div>");
 
-            sb.Append("<div class=\"card-panel\"><h4 class=\"panel-title\">Overdue Deliveries</h4>");
+            // Collapsible (native <details>, no script needed); open by default so overdue items stay visible.
+            sb.Append("<details class=\"card-panel collapsible\" open><summary class=\"panel-title\"><span>Overdue Deliveries</span>");
+            if (overdueAll.Count > 0) sb.Append("<span class=\"count-pill count-pill-alert\">" + overdueAll.Count + "</span>");
+            sb.Append("</summary>");
             if (overdue.Count == 0) sb.Append("<div class=\"empty-note\">Nothing overdue.</div>");
             else
             {
@@ -173,8 +176,10 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
                         + s.EstimatedDeliveryDate.Value.ToString("MMM d") + "</span></li>");
                 }
                 sb.Append("</ul>");
+                if (overdueAll.Count > overdue.Count)
+                    sb.Append("<div class=\"empty-note\">Showing " + overdue.Count + " of " + overdueAll.Count + " overdue.</div>");
             }
-            sb.Append("</div>");
+            sb.Append("</details>");
             return sb.ToString();
         }
 
