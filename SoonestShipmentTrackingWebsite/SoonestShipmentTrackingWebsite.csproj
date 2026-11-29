@@ -177,6 +177,7 @@
     <Content Include="Views\MarkDelivered.aspx" />
     <Content Include="Views\NotFound.aspx" />
     <Content Include="Views\OrderReceived.aspx" />
+    <Content Include="Views\HomeCompact.css" />
     <Content Include="Views\Theme.css" />
     <Content Include="Views\Track.aspx" />
     <Content Include="Web.config" />
