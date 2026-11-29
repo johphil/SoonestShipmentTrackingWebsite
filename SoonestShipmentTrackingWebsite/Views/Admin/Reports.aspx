@@ -64,7 +64,9 @@
 
             <div class="card-panel">
                 <div class="table-scroll">
-                <asp:GridView ID="gvReport" runat="server" AutoGenerateColumns="false" CssClass="data-grid data-grid-shipments" GridLines="None" EmptyDataText="No shipments match the selected filters.">
+                <asp:GridView ID="gvReport" runat="server" AutoGenerateColumns="false" CssClass="data-grid data-grid-shipments" GridLines="None"
+                    AllowPaging="true" PageSize="5" OnPageIndexChanging="gvReport_PageIndexChanging" PagerStyle-CssClass="grid-pager"
+                    EmptyDataText="No shipments match the selected filters.">
                     <Columns>
                         <asp:TemplateField HeaderText="Shipment"><ItemTemplate><%# SoonestShipmentTrackingWebsite.Helpers.StatusDisplayHelper.ShipmentCell(Eval("ControlNumber"), Eval("ShipmentType"), Eval("CreatedDate")) %></ItemTemplate></asp:TemplateField>
                         <asp:TemplateField HeaderText="Customer"><ItemTemplate><%# SoonestShipmentTrackingWebsite.Helpers.StatusDisplayHelper.Enc(Convert.ToString(Eval("CustomerName"))) %></ItemTemplate></asp:TemplateField>

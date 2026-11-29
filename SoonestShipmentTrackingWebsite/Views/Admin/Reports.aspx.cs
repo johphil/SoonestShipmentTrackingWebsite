@@ -56,7 +56,17 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
             return ResolveUrl("~/Views/Admin/Reports.aspx?proof=" + historyId);
         }
 
-        protected void btnGenerate_Click(object sender, EventArgs e) { Generate(); }
+        protected void btnGenerate_Click(object sender, EventArgs e)
+        {
+            gvReport.PageIndex = 0; // new filters: start from the first page
+            Generate();
+        }
+
+        protected void gvReport_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            gvReport.PageIndex = e.NewPageIndex;
+            Generate();
+        }
 
         private void Generate()
         {
