@@ -66,11 +66,11 @@
             </div>
 
             <div class="dash-side">
-                <asp:Literal ID="litAttention" runat="server" />
                 <div class="card-panel">
                     <h4 class="panel-title">Status Breakdown</h4>
                     <asp:Literal ID="litStatusBar" runat="server" />
                 </div>
+                <asp:Literal ID="litAttention" runat="server" />
             </div>
         </div>
 
