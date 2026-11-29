@@ -1,13 +1,17 @@
 <%@ Page Language="C#" MasterPageFile="~/Views/Site.Master" AutoEventWireup="true" CodeBehind="Shipments.aspx.cs" Inherits="SoonestShipmentTrackingWebsite.Views.Admin.Shipments" %>
-<asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">Manage Shipments</asp:Content>
+<asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">Shipments</asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 <div class="section app-section">
     <div class="container">
         <div class="card-panel">
             <div class="page-head">
                 <div>
-                    <div class="page-heading">All Shipments</div>
-                    <div class="page-subheading">Filter by status using the chips below. Newest activity first.</div>
+                    <div class="page-heading">Shipments</div>
+                    <div class="page-subheading">Search, or filter by status using the chips below. Newest activity first.</div>
+                </div>
+                <div class="quick-find" role="search">
+                    <input id="quickFind" type="search" class="form-control" data-target="<%= ResolveUrl("~/Views/Admin/Shipments.aspx") %>" value="<%: Request.QueryString["q"] %>" placeholder="Find shipment: control no., name, phone, container" aria-label="Find a shipment" autocomplete="off" />
+                    <button type="button" id="quickFindGo" class="btn btn-primary">Search</button>
                 </div>
             </div>
             <asp:Literal ID="litStatusChips" runat="server" />
@@ -43,7 +47,7 @@
                     <asp:TemplateField HeaderText="">
                         <ItemStyle CssClass="col-action" />
                         <ItemTemplate>
-                            <asp:HyperLink runat="server" NavigateUrl='<%# "~/Views/Admin/UpdateStatus.aspx?id=" + Eval("Id") %>' CssClass="btn btn-sm" Text="Update" />
+                            <asp:HyperLink runat="server" NavigateUrl='<%# "~/Views/Admin/UpdateStatus.aspx?id=" + Eval("Id") %>' CssClass="btn btn-sm" Text="Update status" />
                         </ItemTemplate>
                     </asp:TemplateField>
                 </Columns>
@@ -52,4 +56,22 @@
         </div>
     </div>
 </div>
+<script>
+(function () {
+    var input = document.getElementById('quickFind'), go = document.getElementById('quickFindGo');
+    if (!input || !go) return;
+    function run() {
+        var u = new URL(input.getAttribute('data-target'), window.location.href);
+        if (window.location.pathname.toLowerCase() === u.pathname.toLowerCase()) {
+            u = new URL(window.location.href);
+            u.searchParams.delete('page');
+        }
+        var v = input.value.trim();
+        if (v) u.searchParams.set('q', v); else u.searchParams.delete('q');
+        window.location.href = u.toString();
+    }
+    go.addEventListener('click', run);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); run(); } });
+})();
+</script>
 </asp:Content>

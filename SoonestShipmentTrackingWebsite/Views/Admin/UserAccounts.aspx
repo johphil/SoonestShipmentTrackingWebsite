@@ -1,10 +1,10 @@
 <%@ Page Language="C#" MasterPageFile="~/Views/Site.Master" AutoEventWireup="true" CodeBehind="UserAccounts.aspx.cs" Inherits="SoonestShipmentTrackingWebsite.Views.Admin.UserAccounts" %>
-<asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">Manage User Accounts</asp:Content>
+<asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">Users</asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 <div class="section app-section">
     <div class="container">
         <div class="card-panel">
-            <div class="page-heading">Manage User Accounts</div>
+            <div class="page-heading">Users</div>
             <div class="page-subheading">Assign each registered user an access level: Admin, Staff, or Customer.</div>
 
             <asp:GridView ID="gvUsers" runat="server" AutoGenerateColumns="false" CssClass="data-grid" GridLines="None"
