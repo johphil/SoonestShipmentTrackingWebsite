@@ -10,6 +10,9 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
 {
     public partial class Dashboard : System.Web.UI.Page
     {
+        // Tile class for "Open Issues": turns red only when something needs attention.
+        protected string IssuesTileClass = "stat-mini";
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!Helpers.AccessControlHelper.EnsureRole(this, "Admin", "Staff")) return;
@@ -29,7 +32,9 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
                 litInTransit.Text = shipments.Count(s => s.CurrentStatus == ShipmentStatus.InTransit).ToString();
                 litOutForDelivery.Text = shipments.Count(s => s.CurrentStatus == ShipmentStatus.OutForDelivery).ToString();
                 litDelivered.Text = shipments.Count(s => s.CurrentStatus == ShipmentStatus.Delivered).ToString();
-                litIssues.Text = shipments.Count(s => s.IssueReported && !s.IsIssueResolved).ToString();
+                var openIssues = shipments.Count(s => s.IssueReported && !s.IsIssueResolved);
+                litIssues.Text = openIssues.ToString();
+                IssuesTileClass = openIssues > 0 ? "stat-mini is-alert" : "stat-mini";
                 litCustomers.Text = GetCustomerCount().ToString();
 
                 var customerIds = shipments.Select(s => s.CustomerId).Distinct().ToList();
@@ -40,6 +45,7 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
 
                 var recent = shipments
                     .OrderByDescending(s => s.UpdatedDate)
+                    .Take(8)
                     .Select(s => new
                     {
                         s.Id,

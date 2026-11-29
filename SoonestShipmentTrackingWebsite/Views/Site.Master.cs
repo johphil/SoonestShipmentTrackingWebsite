@@ -16,6 +16,12 @@ namespace SoonestShipmentTrackingWebsite.Views
 {
     public partial class Site : MasterPage
     {
+        // Sidebar logo goes to the user's home screen: Dashboard for staff/admin, Shipments for riders.
+        protected string AdminHomeUrl
+        {
+            get { return ResolveUrl(Context.User.IsInRole("Rider") ? "~/Views/Admin/Shipments.aspx" : "~/Views/Admin/Dashboard.aspx"); }
+        }
+
         private ApplicationSignInManager _signInManager;
         public ApplicationSignInManager SignInManager =>
             _signInManager ?? (_signInManager = Context.GetOwinContext().Get<ApplicationSignInManager>());

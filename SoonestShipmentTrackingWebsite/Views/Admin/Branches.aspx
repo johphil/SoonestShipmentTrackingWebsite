@@ -1,11 +1,11 @@
 <%@ Page Language="C#" MasterPageFile="~/Views/Site.Master" AutoEventWireup="true" CodeBehind="Branches.aspx.cs" Inherits="SoonestShipmentTrackingWebsite.Views.Admin.Branches" %>
-<asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">Manage Branches</asp:Content>
+<asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">Branches</asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 <div class="section app-section">
     <div class="container">
         <div class="card-panel">
             <div class="page-head">
-                <div class="page-heading">Manage Branches</div>
+                <div class="page-heading">Branches</div>
                 <a runat="server" href="~/Views/Admin/BranchEdit.aspx" class="btn btn-primary">+ Add Branch</a>
             </div>
 

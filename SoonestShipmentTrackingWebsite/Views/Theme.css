@@ -599,6 +599,25 @@ a.chip-alert.active b { color: #fff; }
 a.stat-mini { transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
 a.stat-mini:hover { border-color: var(--brand-600); box-shadow: var(--shadow-md); transform: translateY(-2px); text-decoration: none; color: inherit; }
 
+/* ---- Admin dashboard refinements --------------------------------------- */
+.quick-find { display: flex; align-items: center; gap: 8px; }
+.quick-find .form-control { width: 320px; max-width: 100%; }
+.panel-link { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.stat-mini-grid-7 { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); }
+.stat-mini.is-alert { border-color: var(--danger-fg); background: var(--danger-bg); }
+.stat-mini.is-alert .num { color: var(--danger-fg); }
+.stat-mini.is-alert .lbl { color: var(--danger-fg); font-weight: 600; }
+.stat-mini.stat-static { background: var(--slate-50); box-shadow: none; }
+/* Keep the row action reachable when the table scrolls sideways */
+.data-grid-shipments th:last-child,
+.data-grid-shipments td.col-action { position: sticky; right: 0; background: var(--white); box-shadow: -8px 0 8px -8px rgba(15, 23, 42, .15); }
+.data-grid-shipments th:last-child { background: var(--slate-50); }
+.data-grid-shipments tbody tr:hover > td.col-action { background: var(--slate-50); }
+/* Status bar: patterns so similar colors stay distinguishable without relying on color alone */
+.seg-received, .seg-returned { background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, .35) 0 2px, transparent 2px 6px); }
+/* Admin top bar: Profile and Logout already live in the sidebar footer */
+.admin-shell-mode .nav-actions a.btn-outline { display: none; }
+
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .filter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; align-items: end; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
