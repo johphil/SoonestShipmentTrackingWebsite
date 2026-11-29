@@ -33,7 +33,7 @@
                 <div class="panel-head"><h4 class="panel-title">Recent Shipments</h4><a runat="server" href="~/Views/Admin/Shipments.aspx" class="panel-link">View all shipments &rarr;</a></div>
                 <div class="table-scroll">
                 <asp:GridView ID="gvRecent" runat="server" AutoGenerateColumns="false" CssClass="data-grid data-grid-shipments" GridLines="None"
-                                AllowPaging="false"
+                                AllowPaging="true" PageSize="5" OnPageIndexChanging="gvRecent_PageIndexChanging" PagerStyle-CssClass="grid-pager"
                     EmptyDataText="No shipments yet.">
                     <Columns>
                     <asp:TemplateField HeaderText="Shipment">

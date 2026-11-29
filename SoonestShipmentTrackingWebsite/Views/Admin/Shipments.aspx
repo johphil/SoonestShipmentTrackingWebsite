@@ -17,7 +17,7 @@
             <asp:Literal ID="litStatusChips" runat="server" />
             <div class="table-scroll">
             <asp:GridView ID="gvShipments" runat="server" AutoGenerateColumns="false" CssClass="data-grid data-grid-shipments" GridLines="None"
-                            AllowPaging="true" PageSize="20" OnPageIndexChanging="gvShipments_PageIndexChanging" PagerStyle-CssClass="grid-pager"
+                            AllowPaging="true" PageSize="5" OnPageIndexChanging="gvShipments_PageIndexChanging" PagerStyle-CssClass="grid-pager"
                 EmptyDataText="No shipments match this view.">
                 <Columns>
                     <asp:TemplateField HeaderText="Shipment">
