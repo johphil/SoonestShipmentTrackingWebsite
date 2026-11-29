@@ -1282,3 +1282,67 @@ a.stat-mini:hover { border-color: var(--brand-600); box-shadow: var(--shadow-md)
     .hero > .container, .about-reference .two-col { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .about-reference .about-carousel { height: 260px; }
 }
+
+/* ==========================================================================
+   TWO-ROW NAVIGATION (client design)
+   Row 1: logo on dark navy. Orange divider. Row 2: pill links left,
+   Log In / Sign Up right. Scoped to the public site only
+   (:not(.admin-shell-mode)) so the admin shell header is untouched.
+   The utility top bar (hours/email) is hidden; that info is in the footer.
+   ========================================================================== */
+.site-layout:not(.admin-shell-mode) .topbar { display: none; }
+
+.site-layout:not(.admin-shell-mode) .site-header {
+    background:
+        linear-gradient(to bottom, transparent 0, transparent 58px, #f5a623 58px, #f5a623 60px, #132d48 60px),
+        linear-gradient(90deg, #04152a 0%, #0a2744 65%, #0c3560 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.site-layout:not(.admin-shell-mode) .site-header::before { display: none; }
+.site-layout:not(.admin-shell-mode) .navbar { background: transparent; }
+.site-layout:not(.admin-shell-mode) .navbar .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 2px;
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+.site-layout:not(.admin-shell-mode) .navbar .brand { flex: 0 0 100%; height: 58px; margin: 0; gap: 10px; align-items: center; }
+.site-layout:not(.admin-shell-mode) .brand-icon-img { width: 36px; height: 36px; }
+.site-layout:not(.admin-shell-mode) .brand .brand-name { font-size: 18px; color: #fff; }
+.site-layout:not(.admin-shell-mode) .brand .brand-sub { margin-top: 2px; font-size: 9.5px; color: #8fb0d4; letter-spacing: .28em; }
+.site-layout:not(.admin-shell-mode) .nav-links { margin: 0; padding: 12px 0; gap: 6px; align-items: center; }
+.site-layout:not(.admin-shell-mode) .nav-links a {
+    display: inline-flex; align-items: center;
+    height: 46px; padding: 0 20px;
+    border-radius: 999px;
+    font-size: 16px; font-weight: 600;
+    color: #e6eef7; background: transparent;
+}
+.site-layout:not(.admin-shell-mode) .nav-links a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.site-layout:not(.admin-shell-mode) .nav-links a.active { background: #f5a623; color: #0b2239; }
+.site-layout:not(.admin-shell-mode) .nav-links a::after,
+.site-layout:not(.admin-shell-mode) .nav-links a.active::after { display: none; }
+.site-layout:not(.admin-shell-mode) .nav-actions { margin-left: auto; padding: 12px 0; gap: 10px; align-items: center; }
+.site-layout:not(.admin-shell-mode) .nav-actions .btn { min-height: 36px; padding: 0 18px; font-size: 14px; border-radius: 5px; }
+.site-layout:not(.admin-shell-mode) .nav-actions .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .45); }
+.site-layout:not(.admin-shell-mode) .nav-actions .btn-primary { background: #f5a623; color: #0b2239; border: 1px solid #f5a623; }
+
+@media (max-width: 900px) {
+    .site-layout:not(.admin-shell-mode) .site-header { background: linear-gradient(90deg, #04152a, #0a2744 65%, #0c3560); }
+    .site-layout:not(.admin-shell-mode) .navbar .container { row-gap: 0; }
+    .site-layout:not(.admin-shell-mode) .navbar .brand { flex: 1 1 auto; order: 0; }
+    .site-layout:not(.admin-shell-mode) .navbar .nav-toggle { order: 1; width: 40px; height: 40px; }
+    .site-layout:not(.admin-shell-mode) .navbar .nav-links {
+        order: 2; flex: 0 0 100%;
+        border-top: 2px solid #f5a623;
+        padding: 10px 0;
+        flex-direction: column; align-items: stretch;
+    }
+    .site-layout:not(.admin-shell-mode) .navbar .nav-links a { height: 44px; justify-content: flex-start; border: 0; border-radius: 10px; box-shadow: none; }
+    .site-layout:not(.admin-shell-mode) .navbar .nav-actions { order: 3; flex: 0 0 100%; margin-left: 0; padding: 4px 0 14px; }
+    .site-layout:not(.admin-shell-mode) .navbar .nav-actions .btn { flex: 1; justify-content: center; }
+}
