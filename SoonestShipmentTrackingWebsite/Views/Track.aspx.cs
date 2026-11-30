@@ -60,25 +60,6 @@ namespace SoonestShipmentTrackingWebsite.Views
 
                 pnlDomesticShipmentDetails.Visible = shipment.ShipmentType == ShipmentType.DOMESTIC;
                 pnlInternationalShipmentDetails.Visible = shipment.ShipmentType == ShipmentType.INTERNATIONAL;
-                pnlInternationalPackingList.Visible = shipment.ShipmentType == ShipmentType.INTERNATIONAL;
-
-                if (shipment.ShipmentType == ShipmentType.INTERNATIONAL)
-                {
-                    if (!string.IsNullOrWhiteSpace(shipment.PackingList))
-                    {
-                        var imageUrl = ResolveUrl(shipment.PackingList.Trim());
-                        var encodedUrl = HttpUtility.HtmlAttributeEncode(imageUrl);
-                        litPackingListImage.Text = "<a href=\"" + encodedUrl + "\" target=\"_blank\" rel=\"noopener\"> View Packing List Image </a>";
-                    }
-                    else
-                    {
-                        litPackingListImage.Text = "-";
-                    }
-                }
-                else
-                {
-                    litPackingListImage.Text = string.Empty;
-                }
 
                 var isNcrArea = StatusDisplayHelper.IsNcrArea(shipment.RegionArea);
                 litStatusBadge.Text = StatusDisplayHelper.Badge(shipment.CurrentStatus, isNcrArea);

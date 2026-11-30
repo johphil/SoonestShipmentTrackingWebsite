@@ -45,12 +45,6 @@
                                     <asp:Literal ID="litContainerNumber" runat="server" /></div>
                             </asp:Panel>
 
-                            <asp:Panel ID="pnlInternationalPackingList" runat="server" CssClass="kv kv-wide" Visible="false">
-                                <div class="kv-label">Packing List Image</div>
-                                <div class="kv-value">
-                                    <asp:Literal ID="litPackingListImage" runat="server" /></div>
-                            </asp:Panel>
-
                             <div class="kv">
                                 <div class="kv-label">Recipient</div>
                                 <div class="kv-value">

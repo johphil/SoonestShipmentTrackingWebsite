@@ -28,8 +28,6 @@ namespace SoonestShipmentTrackingWebsite.Models
         #region International
         [StringLength(100)]
         public string ContainerNumber { get; set; } = string.Empty;
-        [StringLength(1000)]
-        public string PackingList { get; set; } = string.Empty;
         #endregion
 
         [Required, StringLength(20)]

@@ -146,7 +146,6 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
                         s.ShipmentType,
                         s.BranchOrigin,
                         s.ContainerNumber,
-                        s.PackingList,
                         s.RegionArea,
                         s.RecipientAddress,
                         s.PackageDescription,
