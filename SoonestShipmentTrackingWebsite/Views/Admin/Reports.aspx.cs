@@ -134,7 +134,6 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
                     ShipmentType = s.ShipmentType,
                     SenderName = s.SenderName,
                     ContainerNumber = s.ContainerNumber,
-                    PackingList = s.PackingList,
                     RegionArea = s.RegionArea,
                     RecipientName = s.RecipientName,
                     RecipientPhone = s.RecipientPhone,
@@ -525,7 +524,7 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
                             {
                                 var background = index++ % 2 == 0 ? "#FFFFFF" : "#F2F5F8";
 
-                                void AddCell(string value, string PackingUrl = "")
+                                void AddCell(string value)
                                 {
                                     table.Cell()
                                         .Background(background)
@@ -536,11 +535,6 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
                                         .Text(text =>
                                         {
                                             text.Span(string.IsNullOrWhiteSpace(value) ? "-" : value).FontSize(7);
-                                            if (!string.IsNullOrWhiteSpace(PackingUrl))
-                                            {
-                                                text.Line("");
-                                                text.Hyperlink("Packing List", PackingUrl).FontSize(7).Underline().FontColor(Colors.Blue.Darken2);
-                                            }
                                         });
                                 }
 
@@ -558,14 +552,12 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
                                     ? "Branch: " + (string.IsNullOrWhiteSpace(shipment.BranchOrigin) ? "-" : shipment.BranchOrigin)
                                     : "Container: " + (string.IsNullOrWhiteSpace(shipment.ContainerNumber) ? "-" : shipment.ContainerNumber);
 
-                                string packingLink = Request.Url.GetLeftPart(UriPartial.Authority) + shipment.PackingList;
-                                
                                 AddCell(
                                     routeLine +
                                     "\nRegion: " + (string.IsNullOrWhiteSpace(shipment.RegionArea) ? "-" : shipment.RegionArea) +
                                     "\nAddress: " + (string.IsNullOrWhiteSpace(shipment.RecipientAddress) ? "-" : shipment.RecipientAddress) +
                                     "\nPackage: " + (string.IsNullOrWhiteSpace(shipment.PackageDescription) ? "-" : shipment.PackageDescription) +
-                                    "\nWeight: " + (shipment.WeightKg.HasValue ? shipment.WeightKg.Value.ToString("0.##") + " kg" : "-"), !string.IsNullOrWhiteSpace(shipment.PackingList) ? packingLink : "");
+                                    "\nWeight: " + (shipment.WeightKg.HasValue ? shipment.WeightKg.Value.ToString("0.##") + " kg" : "-"));
 
                                 var issueDetails = shipment.IssueFlag
                                     ? (string.IsNullOrWhiteSpace(shipment.IssueReport) ? "Issue reported" : shipment.IssueReport)
@@ -707,7 +699,6 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
             public ShipmentType ShipmentType { get; set; }
             public string SenderName { get; set; }
             public string ContainerNumber { get; set; }
-            public string PackingList { get; set; }
             public string RegionArea { get; set; }
             public string RecipientName { get; set; }
             public string RecipientPhone { get; set; }
