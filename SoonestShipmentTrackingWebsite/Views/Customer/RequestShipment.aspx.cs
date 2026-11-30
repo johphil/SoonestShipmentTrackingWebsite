@@ -208,7 +208,7 @@ namespace SoonestShipmentTrackingWebsite.Views.Customer
                     ShipmentId = shipment.Id,
                     Status = ShipmentStatus.Pending,
                     Location = selectedShipmentType == ShipmentType.DOMESTIC ? shipment.BranchOrigin : "Overseas",
-                    Notes = "Shipment requested by customer; awaiting staff approval."
+                    Notes = "Shipment requested by customer; awaiting pickup at customer's address."
                 });
                 _db.SaveChanges();
 
@@ -223,7 +223,7 @@ namespace SoonestShipmentTrackingWebsite.Views.Customer
                     shipment.RecipientName,
                     originInfo);
 
-                Session["FlashMessage"] = $"Shipment request {shipment.ControlNumber} submitted and is awaiting staff approval.";
+                Session["FlashMessage"] = $"Shipment request {shipment.ControlNumber} submitted and is awaiting for pickup at customer's address.";
             }
 
             Response.Redirect("~/Views/Customer/MyShipments.aspx");
