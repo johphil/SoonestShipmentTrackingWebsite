@@ -14,7 +14,7 @@
                 <Columns>
                     <asp:BoundField DataField="BranchName" HeaderText="Branch Name" />
                     <asp:BoundField DataField="City" HeaderText="City" />
-                    <asp:BoundField DataField="Address" HeaderText="Address" />
+                    <asp:BoundField DataField="Address" HeaderText="Address" ItemStyle-CssClass="wrap" />
                     <asp:BoundField DataField="ContactNumber" HeaderText="Contact No." />
                     <asp:TemplateField HeaderText="Status">
                         <ItemTemplate>

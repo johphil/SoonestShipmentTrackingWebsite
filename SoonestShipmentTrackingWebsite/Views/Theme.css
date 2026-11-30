@@ -1107,7 +1107,7 @@ a.stat-mini:hover { border-color: var(--brand-600); box-shadow: var(--shadow-md)
 /* Tables: compact rows, one line per cell, scroll sideways if needed */
 .data-grid th { padding: 10px 12px; }
 .data-grid td { padding: 10px 12px; white-space: nowrap; }
-.data-grid td.wrap, .data-grid .wrap { white-space: normal; min-width: 200px; }
+.data-grid td.wrap, .data-grid .wrap { white-space: normal; min-width: 200px; max-width: 360px; overflow-wrap: anywhere; word-break: normal; line-height: 1.45; }
 .data-grid td[colspan] { padding: 10px 12px; }
 .table-scroll { max-width: 100%; }
 
