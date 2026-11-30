@@ -361,6 +361,12 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
                     return;
                 }
 
+                if (newStatus == ShipmentStatus.Delivered & shipment.CurrentStatus == ShipmentStatus.Delivered)
+                {
+                    ShowError("Shipment is already marked as Delivered. You cannot update the shipment as Delivered twice.");
+                    return;
+                }
+
                 if (shipment.ShipmentType != ShipmentType.INTERNATIONAL && newStatus == ShipmentStatus.ProcessingCustoms)
                 {
                     ShowError("Processing Customs and Arrived at Warehouse are available only for international shipments.");
