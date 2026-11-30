@@ -287,6 +287,7 @@
                         runat="server"
                         CssClass="btn btn-primary btn-submit-request"
                         Text="Submit Request"
+                        OnClientClick="if (typeof(Page_ClientValidate) === 'function') { if (!Page_ClientValidate('RequestShipment')) { return false; } } return confirm('Submit this shipment request?');"
                         OnClick="btnRequest_Click"
                         ValidationGroup="RequestShipment" />
 
