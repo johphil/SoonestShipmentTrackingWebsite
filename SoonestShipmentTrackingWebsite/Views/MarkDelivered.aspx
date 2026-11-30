@@ -91,6 +91,10 @@
             }
 
             db.SaveChanges();
+
+            //Send email
+            var receivedUrl = Request.Url.GetLeftPart(UriPartial.Authority) + ResolveUrl("~/Views/OrderReceived.aspx?controlNumber=" + Uri.EscapeDataString(shipment.ControlNumber) + "&token=" + EmailHelper.GenerateReceiptToken(shipment.ControlNumber));
+            EmailHelper.SendOrderReceivedEmail(shipment, receivedUrl);
         }
 
         ShowMessage("Shipment marked as Delivered successfully.", true);
