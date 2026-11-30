@@ -208,7 +208,7 @@ namespace SoonestShipmentTrackingWebsite.Views.Customer
                     ShipmentId = shipment.Id,
                     Status = ShipmentStatus.Pending,
                     Location = selectedShipmentType == ShipmentType.DOMESTIC ? shipment.BranchOrigin : "Overseas",
-                    Notes = "Shipment requested by customer; awaiting pickup at customer's address."
+                    Notes = selectedShipmentType == ShipmentType.DOMESTIC ? "Shipment created. Picking up at customer's address." : "Shipment created."
                 });
                 _db.SaveChanges();
 
