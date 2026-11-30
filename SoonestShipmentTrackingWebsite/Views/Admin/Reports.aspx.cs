@@ -425,6 +425,7 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
             QuestPDF.Settings.License = LicenseType.Community;
 
             var data = shipments?.ToList() ?? new List<ReportRow>();
+            var proofImages = LoadProofImages(data);
 
             var document = Document.Create(container =>
             {
@@ -490,7 +491,7 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
                                 columns.RelativeColumn(1.40f); // Route + Cargo
                                 columns.RelativeColumn(1.00f); // Status / Rider
                                 columns.RelativeColumn(1.10f); // Timeline
-                                columns.ConstantColumn(55);   // Proof
+                                columns.ConstantColumn(100);  // Proof (image)
                             });
 
                             table.Header(header =>
@@ -581,26 +582,19 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
                                     "\nUpdated: " + shipment.UpdatedDate.ToString("MMM dd, yyyy HH:mm") +
                                     "\nReceived At: " + (shipment.OrderReceivedDate.HasValue ? shipment.OrderReceivedDate.Value.ToString("MMM dd, yyyy HH:mm") : "-"));
 
-                                var proofLink = string.IsNullOrWhiteSpace(shipment.ProofPath)
-                                    ? string.Empty
-                                    : Request.Url.GetLeftPart(UriPartial.Authority) + shipment.ProofPath;
-
                                 var cell = table.Cell()
                                     .Background(background)
                                     .BorderBottom(0.5f)
                                     .BorderColor("#DDDDDD")
                                     .Padding(5)
-                                    .AlignMiddle();
+                                    .AlignMiddle()
+                                    .AlignCenter();
 
-                                if (!string.IsNullOrWhiteSpace(proofLink) &&
-                                    Uri.TryCreate(proofLink, UriKind.Absolute, out Uri uri) &&
-                                    (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps))
+                                byte[] proofImage;
+                                var proofId = ExtractProofId(shipment.ProofPath);
+                                if (proofId.HasValue && proofImages.TryGetValue(proofId.Value, out proofImage) && proofImage != null)
                                 {
-                                    cell.Hyperlink(proofLink)
-                                        .Text("View Proof")
-                                        .FontSize(7)
-                                        .FontColor("#1677C8")
-                                        .Underline();
+                                    cell.MaxHeight(80).Image(proofImage).FitArea();
                                 }
                                 else
                                 {
@@ -631,6 +625,67 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
             });
 
             return document.GeneratePdf();
+        }
+
+        private static int? ExtractProofId(string proofPath)
+        {
+            if (string.IsNullOrWhiteSpace(proofPath)) return null;
+            var idx = proofPath.IndexOf("proof=", StringComparison.OrdinalIgnoreCase);
+            if (idx < 0) return null;
+            int id;
+            return int.TryParse(proofPath.Substring(idx + 6), out id) ? (int?)id : null;
+        }
+
+        // Loads each row's proof-of-delivery photo and shrinks it so the PDF stays small.
+        private static Dictionary<int, byte[]> LoadProofImages(IEnumerable<ReportRow> rows)
+        {
+            var result = new Dictionary<int, byte[]>();
+            var ids = rows.Select(r => ExtractProofId(r.ProofPath)).Where(i => i.HasValue).Select(i => i.Value).Distinct().ToList();
+            if (ids.Count == 0) return result;
+
+            using (var db = new ApplicationDbContext())
+            {
+                var photos = db.ShipmentHistories.AsNoTracking()
+                    .Where(h => ids.Contains(h.Id) && h.ProofOfDelivery != null)
+                    .Select(h => new { h.Id, h.ProofOfDelivery })
+                    .ToList();
+                foreach (var photo in photos)
+                    result[photo.Id] = ShrinkImage(photo.ProofOfDelivery, 480);
+            }
+            return result;
+        }
+
+        // Scales the image down to maxSize pixels (longest side) and re-encodes it as JPEG. Returns null if it is not a readable image.
+        private static byte[] ShrinkImage(byte[] data, int maxSize)
+        {
+            try
+            {
+                using (var input = new MemoryStream(data))
+                using (var original = System.Drawing.Image.FromStream(input))
+                {
+                    var scale = Math.Min(1.0, (double)maxSize / Math.Max(original.Width, original.Height));
+                    var width = Math.Max(1, (int)(original.Width * scale));
+                    var height = Math.Max(1, (int)(original.Height * scale));
+                    using (var bitmap = new System.Drawing.Bitmap(width, height))
+                    {
+                        using (var g = System.Drawing.Graphics.FromImage(bitmap))
+                        {
+                            g.Clear(System.Drawing.Color.White);
+                            g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                            g.DrawImage(original, 0, 0, width, height);
+                        }
+                        using (var output = new MemoryStream())
+                        {
+                            bitmap.Save(output, System.Drawing.Imaging.ImageFormat.Jpeg);
+                            return output.ToArray();
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         private static string PdfEscape(string value)
