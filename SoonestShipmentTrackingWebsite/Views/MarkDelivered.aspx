@@ -97,7 +97,7 @@
             var redirectUrl = Request.Url.GetLeftPart(UriPartial.Authority) + ResolveUrl("~/Views/Track.aspx?controlNumber=" + shipment.ControlNumber);
             EmailHelper.SendShipmentUpdateEmail(shipment, redirectUrl);
 
-            receivedUrl = Request.Url.GetLeftPart(UriPartial.Authority) + ResolveUrl("~/Views/OrderReceived.aspx?controlNumber=" + Uri.EscapeDataString(shipment.ControlNumber) + "&token=" + EmailHelper.GenerateReceiptToken(shipment.ControlNumber));
+            redirectUrl = Request.Url.GetLeftPart(UriPartial.Authority) + ResolveUrl("~/Views/OrderReceived.aspx?controlNumber=" + Uri.EscapeDataString(shipment.ControlNumber) + "&token=" + EmailHelper.GenerateReceiptToken(shipment.ControlNumber));
             EmailHelper.SendOrderReceivedEmail(shipment, receivedUrl);
         }
 
