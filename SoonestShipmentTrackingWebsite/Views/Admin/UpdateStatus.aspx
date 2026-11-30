@@ -29,11 +29,6 @@
                     <div class="kv-value"><asp:Literal ID="litContainerNumber" runat="server" /></div>
                 </asp:Panel>
 
-                <asp:Panel ID="pnlInternationalPackingList" runat="server" CssClass="kv kv-wide" Visible="false">
-                    <div class="kv-label">Packing List</div>
-                    <div class="kv-value"><asp:Literal ID="litPackingListImage" runat="server" /></div>
-                </asp:Panel>
-
                 <div class="kv kv-wide"><div class="kv-label">Recipient Address</div><div class="kv-value"><asp:Literal ID="litDestinationCity" runat="server" /></div></div>
                 <div class="kv"><div class="kv-label">Customer</div><div class="kv-value"><asp:Literal ID="litCustomer" runat="server" /></div></div>
                 <div class="kv"><div class="kv-label">Sender</div><div class="kv-value"><asp:Literal ID="litSenderName" runat="server" /></div></div>

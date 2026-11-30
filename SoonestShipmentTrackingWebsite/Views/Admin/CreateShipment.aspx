@@ -113,16 +113,6 @@
                                 placeholder="Enter container number" />
                         </div>
 
-                        <div class="form-group">
-                            <label>Packing List Image <span class="optional-label">(Optional)</span></label>
-
-                            <asp:FileUpload
-                                ID="fuPackingListImage"
-                                runat="server"
-                                CssClass="form-control"
-                                accept=".jpg,.jpeg,.png,.gif,.bmp,.webp" />
-                        </div>
-
                     </div>
 
                 </div>

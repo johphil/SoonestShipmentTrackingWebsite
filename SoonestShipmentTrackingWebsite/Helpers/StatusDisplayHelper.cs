@@ -342,8 +342,8 @@ namespace SoonestShipmentTrackingWebsite.Helpers
         }
 
         // Domestic: origin branch -> destination addr, regionArea underneath.
-        // International: container number, packing list / destination underneath.
-        public static string RouteCell(object type, object branch, object container, object packingList, object regionArea, object address)
+        // International: container number underneath.
+        public static string RouteCell(object type, object branch, object container, object regionArea, object address)
         {
             var addr = Txt(address);
             var area = Txt(regionArea);

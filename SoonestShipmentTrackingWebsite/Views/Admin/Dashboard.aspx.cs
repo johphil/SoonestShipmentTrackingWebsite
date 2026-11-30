@@ -57,7 +57,6 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
                         s.ShipmentType,
                         s.BranchOrigin,
                         s.ContainerNumber,
-                        s.PackingList,
                         s.RegionArea,
                         s.RecipientAddress,
                         s.EstimatedDeliveryDate,
@@ -219,19 +218,6 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
 
             var branch = Convert.ToString(branchOrigin);
             return string.IsNullOrWhiteSpace(branch) ? "(No branch origin)" : branch;
-        }
-
-        protected string ShipmentRouteSub(object type, object recipientAddress, object packingList)
-        {
-            var shipmentType = type is ShipmentType ? (ShipmentType)type : ShipmentType.DOMESTIC;
-            if (shipmentType == ShipmentType.INTERNATIONAL)
-            {
-                var list = Convert.ToString(packingList);
-                return string.IsNullOrWhiteSpace(list) ? "Packing list: -" : "Packing list: " + list;
-            }
-
-            var address = Convert.ToString(recipientAddress);
-            return string.IsNullOrWhiteSpace(address) ? "" : "→ " + address;
         }
     }
 }

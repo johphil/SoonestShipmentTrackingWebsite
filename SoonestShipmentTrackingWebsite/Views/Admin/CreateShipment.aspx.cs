@@ -178,29 +178,6 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
                     ? (txtContainerNumber.Text ?? string.Empty).Trim()
                     : string.Empty;
 
-                var packingList = string.Empty;
-                if (selectedShipmentType == ShipmentType.INTERNATIONAL && fuPackingListImage.HasFile)
-                {
-                    var extension = Path.GetExtension(fuPackingListImage.FileName) ?? string.Empty;
-                    var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp" };
-                    if (!allowedExtensions.Contains(extension, StringComparer.OrdinalIgnoreCase))
-                    {
-                        litError.Text = "Packing list image must be a valid image file (JPG, JPEG, PNG, GIF, BMP, WEBP).";
-                        pnlError.Visible = true;
-                        return;
-                    }
-
-                    var uploadFolderVirtual = "~/Uploads/PackingLists";
-                    var uploadFolderPhysical = Server.MapPath(uploadFolderVirtual);
-                    Directory.CreateDirectory(uploadFolderPhysical);
-
-                    var fileName = $"packing_{Guid.NewGuid():N}{extension.ToLowerInvariant()}";
-                    var filePath = Path.Combine(uploadFolderPhysical, fileName);
-                    fuPackingListImage.SaveAs(filePath);
-
-                    packingList = VirtualPathUtility.ToAbsolute(uploadFolderVirtual + "/" + fileName);
-                }
-
                 if (selectedShipmentType == ShipmentType.DOMESTIC && string.IsNullOrWhiteSpace(branchOrigin))
                 {
                     litError.Text = "Please select a branch origin for domestic shipment.";
@@ -245,7 +222,6 @@ namespace SoonestShipmentTrackingWebsite.Views.Admin
                     SenderName = txtSenderName.Text.Trim(),
                     BranchOrigin = branchOrigin,
                     ContainerNumber = containerNumber,
-                    PackingList = packingList,
                     RecipientName = txtRecipientName.Text.Trim(),
                     RecipientAddress = txtRecipientAddress.Text.Trim(),
                     RegionArea = ddlRegionArea.SelectedValue,
