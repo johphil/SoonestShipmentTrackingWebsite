@@ -40,6 +40,9 @@
                             <asp:LinkButton runat="server" CommandName='<%# (bool)Eval("IsActive") ? "DeactivateRider" : "ActivateRider" %>' CommandArgument='<%# Eval("RiderId") %>'
                                 CssClass="btn btn-outline" Text='<%# (bool)Eval("IsActive") ? "Deactivate" : "Activate" %>'
                                 OnClientClick='<%# (bool)Eval("IsActive") ? "return confirm(\"Deactivate this rider? They will no longer be available for new assignments.\");" : "return confirm(\"Activate this rider?\");" %>' />
+                            <asp:LinkButton runat="server" CommandName="DeleteRider" CommandArgument='<%# Eval("RiderId") %>'
+                                CssClass="btn btn-outline" Text="Delete"
+                                OnClientClick="return confirm('Delete this rider? This cannot be undone.');" />
                         </ItemTemplate>
                     </asp:TemplateField>
                 </Columns>
