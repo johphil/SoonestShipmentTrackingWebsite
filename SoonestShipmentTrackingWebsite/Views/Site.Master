@@ -45,7 +45,7 @@
                     </div>
                 </div>
                 <a runat="server" href="~/Views/Account/Profile.aspx" class="btn btn-outline btn-block btn-sm">My Profile</a>
-                <asp:LinkButton ID="btnSidebarLogOff" runat="server" CssClass="btn btn-outline btn-block btn-sm" OnClick="btnLogOff_Click">Logout</asp:LinkButton>
+                <asp:LinkButton ID="btnSidebarLogOff" runat="server" CssClass="btn btn-outline btn-block btn-sm" OnClientClick="return confirm('Are you sure you want to log out?');" OnClick="btnLogOff_Click">Logout</asp:LinkButton>
             </div>
         </aside>
     </asp:PlaceHolder>
@@ -125,7 +125,7 @@
                                 <span class="user-name"><asp:Literal ID="litUserName" runat="server" /></span>
                             </span>
                             <a runat="server" href="~/Views/Account/Profile.aspx" class="btn btn-outline">Profile</a>
-                            <asp:LinkButton ID="btnLogOff" runat="server" CssClass="btn btn-outline btn-logout" OnClick="btnLogOff_Click">Logout</asp:LinkButton>
+                            <asp:LinkButton ID="btnLogOff" runat="server" CssClass="btn btn-outline btn-logout" OnClientClick="return confirm('Are you sure you want to log out?');" OnClick="btnLogOff_Click">Logout</asp:LinkButton>
                         </asp:PlaceHolder>
                         <asp:PlaceHolder ID="pnlLoggedOut" runat="server">
                             <a runat="server" href="~/Views/Account/Login.aspx" class="btn btn-outline">Log In</a>
